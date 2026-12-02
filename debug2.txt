@@ -1,0 +1,31 @@
+JWT payload: {
+  "sub": "233460bb-caeb-46eb-a8e9-a3d4f7e9ea61",
+  "email": "hr.admin@com7.com",
+  "roles": [
+    "HR"
+  ],
+  "dataScopes": [
+    {
+      "roleId": "149297c4-e0c6-4e2b-b727-1b90906e0cd3",
+      "scope": "ORGANIZATION",
+      "departmentId": null
+    }
+  ],
+  "iat": 1784627189,
+  "exp": 1784628089
+}
+
+/users/me: {"id":"233460bb-caeb-46eb-a8e9-a3d4f7e9ea61","email":"hr.admin@com7.com","isActive":true,"loginAttempts":0,"lockedUntil":null,"lastLoginAt":"2026-07-21T09:46:29.503Z","employeeId":"4a083ee5-2eff-4bcb-ae52-78bc686c7816","createdAt":"2026-07-20T07:06:19.479Z","updatedAt":"2026-07-21T09:46:29.504Z","ro
+
+Employee to test: 307bd648-ace9-4c3e-a90f-fe7087f9da5c TEST001
+
+My employeeId: 4a083ee5-2eff-4bcb-ae52-78bc686c7816
+
+--- Testing /employees/307bd648-ace9-4c3e-a90f-fe7087f9da5c/history ---
+Status: 200 Body: {"data":[],"meta":{"total":0,"page":1,"limit":5,"totalPages":0}}
+
+--- Testing /leave/requests/pending ---
+Status: 200 Body: {"data":[],"meta":{"total":0,"page":1,"limit":5,"totalPages":0}}
+
+--- Testing /attendance/records/my ---
+Status: 200 Body: {"data":[],"meta":{"total":0,"page":1,"limit":5,"totalPages":0}}
