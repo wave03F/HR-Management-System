@@ -1,0 +1,8 @@
+# Local API test artifacts (may contain access/refresh tokens)
+token.json
+api_test.json
+
+# Debug and test output
+debug-results.txt
+debug2.txt
+test-results.txt
