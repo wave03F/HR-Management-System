@@ -229,10 +229,10 @@ See Swagger at `/docs` for the full list with request and response schemas.
 
 ### API smoke test
 
-`test-all-api.js` calls 31 endpoints with the HR demo account. Start the API first, then run:
+`scripts/api-smoke-test.js` calls 31 endpoints with the HR demo account. Start the API first, then run:
 
 ```bash
-node test-all-api.js
+node scripts/api-smoke-test.js
 ```
 
 The script targets `http://localhost:3000`. Edit `BASE` at the top of the file if your API uses another port.
@@ -274,7 +274,8 @@ HR-Management-System/
 │       ├── components/layout/
 │       └── lib/                 # api.ts (Axios client), auth-store.ts (Zustand)
 ├── .kiro/specs/                 # requirements specification
-└── test-all-api.js              # API smoke test
+└── scripts/
+    └── api-smoke-test.js        # API smoke test
 ```
 
 ---
@@ -303,7 +304,7 @@ Payroll tables and permissions exist in the schema, while a `payroll.enabled` sy
 
 ## Known Issues
 
-These issues came from running `test-all-api.js` against the current code (25 of 31 checks pass).
+These issues came from running `scripts/api-smoke-test.js` against the current code (25 of 31 checks pass).
 
 | Issue | Impact | Workaround |
 |---|---|---|
@@ -312,7 +313,7 @@ These issues came from running `test-all-api.js` against the current code (25 of
 | `POST /auth/refresh` with a revoked token returns `500` instead of `401`. | Clients cannot tell an expired session apart from a server error. | Treat any refresh failure as "log in again". |
 | Prisma migration files are git-ignored, so `docker compose up` runs `migrate deploy` with nothing to apply. | A fresh clone gets no tables through the `migrate` service. | Use `npx prisma db push`, as in [Getting Started](#getting-started). |
 | The file security scan marks every file `SAFE` without scanning. | Uploaded files are not checked for malware. | Do not accept untrusted uploads until a scanner is integrated. |
-| No unit or e2e test files yet. Jest is configured, but there are no `*.spec.ts` files. | Regressions are caught only by the smoke test. | Run `node test-all-api.js` before changes. |
+| No unit or e2e test files yet. Jest is configured, but there are no `*.spec.ts` files. | Regressions are caught only by the smoke test. | Run `node scripts/api-smoke-test.js` before changes. |
 
 ---
 
@@ -337,7 +338,7 @@ These issues came from running `test-all-api.js` against the current code (25 of
 
 1. Fork the repository and create a branch: `git checkout -b feature/short-description`
 2. Follow the existing module layout in `backend/src/modules/` (controller, service, DTOs)
-3. Run `npm run lint` and `node test-all-api.js` before opening a pull request
+3. Run `npm run lint` and `node scripts/api-smoke-test.js` before opening a pull request
 4. Describe what changed and why in the pull request. Link the requirement number from `.kiro/specs/` when relevant.
 
 Open an issue first for large changes so the approach can be discussed.
